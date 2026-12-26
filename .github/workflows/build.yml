@@ -1,0 +1,56 @@
+name: Build Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Build backend exe
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pyinstaller
+          Push-Location backend
+          python -m PyInstaller pyinstaller.spec --noconfirm
+          Pop-Location
+          if (-not (Test-Path backend/dist/phantomcue-backend.exe)) { throw "backend exe missing" }
+      - name: Build installer exe
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm ci
+          npx electron-builder --win nsis --publish never
+          Get-ChildItem dist
+          $exe = Get-ChildItem dist/*.exe | Where-Object { $_.Name -like "*Setup*" } | Select-Object -First 1
+          if (-not $exe) { throw "installer exe missing" }
+          Copy-Item $exe.FullName dist/PhantomCue-Setup-1.0.0.exe -Force
+      - name: Upload artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhantomCue-Windows
+          path: dist/PhantomCue-Setup-1.0.0.exe
+          if-no-files-found: error
+      - name: Attach to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v1.0.0" }
+          gh release upload $tag dist/PhantomCue-Setup-1.0.0.exe --clobber
