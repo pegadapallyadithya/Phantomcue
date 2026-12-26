@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+*.env
+
+# Personal runtime state & API keys (NEVER commit)
+backend/session_state.json
+
+# Build outputs
+dist/
+build/
+backend/dist/
+backend/build/
+*.spec
+*.tmp
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
