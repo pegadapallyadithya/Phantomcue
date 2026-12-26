@@ -4,8 +4,7 @@ Stealth AI Interview Copilot for Windows (Zoom, Microsoft Teams, Google Meet).
 
 ## Download & Install (Windows 10/11)
 
-1. **Download the Installer:**  
-   [Download PhantomCue Setup (.exe)](https://github.com/alfrid420/Phantomcue/releases/latest/download/PhantomCue-Setup-1.0.0.exe)
+1. **Download the app:** [Download PhantomCue Setup (.exe)](https://github.com/pegadapallyadithya/Phantomcue/releases/latest/download/PhantomCue-Setup-1.0.0.exe) — or browse all downloads on the [Releases page](https://github.com/pegadapallyadithya/Phantomcue/releases).
 2. Run `PhantomCue-Setup-1.0.0.exe` and follow the installation wizard (creates a **PhantomCue** Desktop shortcut).
 3. Launch **PhantomCue** from your Desktop.
 4. Open the **Resume & Setup** tab:
